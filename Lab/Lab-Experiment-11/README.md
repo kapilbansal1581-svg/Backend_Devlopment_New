@@ -66,6 +66,25 @@ Source file: `Lab/Lab-Experiment-11/app.js`
 
 The portal displays student records and dashboard metrics. Typing in the search field or selecting a course immediately updates the visible list and statistics. Switching the data source loads the equivalent JSON or XML records asynchronously.
 
-## 7. Learning Outcome
+## 7. How to Make It (Step by Step)
+1. Create `Lab/Lab-Experiment-11/` containing `index.html`, `style.css`, `app.js`, `students.json`, `students.xml`, and `courses.json`.
+2. Build `index.html` with tabbed sections (**Students Directory**, **Courses Catalog**, **About & Architecture**), JSON/XML source toggle buttons, stats cards, search input, department `<select>` filter, and a results table.
+3. Style the navbar, stat cards, filters, and responsive table/grid in `style.css`.
+4. In `app.js`, maintain `allStudents` state, implement `fetch` loaders for both JSON and XML (`DOMParser`), and load `courses.json` on demand for the Courses tab.
+5. Implement `filterAndRender()` to filter by search query and selected department, rebuild table rows, and recompute Total Records, Average GPA, and Active Enrollments.
+
+## 8. How to Do / Run It (Step by Step)
+1. Serve `Lab/Lab-Experiment-11/` over HTTP:
+   ```bash
+   cd Lab/Lab-Experiment-11
+   python3 -m http.server 5500
+   ```
+   *(Or open `index.html` with VS Code **Live Server**.)*
+2. Open `http://127.0.0.1:5500/` in your browser.
+3. Toggle **JSON** and **XML** data sources and verify the status indicator and loaded student records.
+4. Type into the search box or pick a department from the dropdown to filter students live and observe the stats update.
+5. Switch to the **Courses Catalog** tab and click **Refresh Courses** to fetch `courses.json`.
+
+## 9. Learning Outcome
 
 The work combines Fetch API requests, client-side filtering, tab navigation, DOM rendering, and computed dashboard values in one responsive interface.

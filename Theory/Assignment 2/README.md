@@ -35,3 +35,20 @@ FROM products
 WHERE category = 'laptop'
   AND (attributes ->> 'ram_gb')::int >= 16;
 ```
+
+## How to Make It (Step by Step)
+1. Create `Theory/Assignment 2/` with `products_jsonb.sql` and `590013479_assignment2.md`.
+2. In `products_jsonb.sql`, define the `products` table with relational columns (`id`, `name`, `category`, `price`) plus an `attributes JSONB` column.
+3. Insert sample records for `book`, `laptop`, and `accessory` categories with category-specific JSON objects in `attributes`.
+4. Write queries using `->>` (with `::int` / `::boolean` casts), containment (`@>`), in-place JSONB merge updates (`||`), and a GIN index (`CREATE INDEX idx_products_attributes ON products USING GIN (attributes)`).
+5. Document conceptual answers, query outputs, `EXPLAIN ANALYZE` comparisons, and equivalent MongoDB queries in `590013479_assignment2.md`.
+
+## How to Do / Run It (Step by Step)
+1. Ensure PostgreSQL is running and create or connect to a practice database:
+   ```bash
+   createdb jsonb_assignment
+   psql -d jsonb_assignment -f "Theory/Assignment 2/products_jsonb.sql"
+   ```
+2. Inspect the query outputs and `EXPLAIN ANALYZE` execution plans printed by `psql`.
+3. Optionally test the equivalent MongoDB queries listed in `590013479_assignment2.md` using `mongosh`.
+

@@ -183,3 +183,41 @@ These inspection and cleanup commands were not successful or run against contain
 ## 13. Result
 
 The FastAPI and Express implementations are complete and their API contracts passed eight local HTTP tests. The Dockerfiles, ignore files, and build/run instructions are present. Docker image creation and simultaneous container execution remain unverified because Docker Desktop cannot start and the Docker daemon socket is missing.
+
+## 14. How to Make It (Step by Step)
+
+1. Create `Theory/Lecture 37-39/` with two sibling service folders (`fastapi-app/` and `express-app/`) and a shared contract test script (`test_api.py`).
+2. In `fastapi-app/main.py`, implement `GET /`, `GET /health`, and `GET /students`, pin dependencies in `requirements.txt`, and add `.dockerignore` and `Dockerfile` (`python:3.12-slim` + Uvicorn on `0.0.0.0:8000`).
+3. In `express-app/server.js`, implement the exact same routes and JSON payloads plus request-logging middleware, pin Express in `package.json`, and add `.dockerignore` and `Dockerfile` (`node:22-alpine` + `npm ci --omit=dev`).
+4. Write `test_api.py` using `unittest` and `urllib` to verify both services satisfy the same contract on ports `8000` and `3000`.
+
+## 15. How to Do / Run It (Step by Step)
+
+1. **Run locally in two terminals:**
+   - Terminal 1 (FastAPI on `8000`):
+     ```bash
+     cd "Theory/Lecture 37-39/fastapi-app"
+     python3 -m venv .venv && source .venv/bin/activate
+     pip install -r requirements.txt
+     uvicorn main:app --host 0.0.0.0 --port 8000
+     ```
+   - Terminal 2 (Express on `3000`):
+     ```bash
+     cd "Theory/Lecture 37-39/express-app"
+     npm ci && npm start
+     ```
+   - Terminal 3 (Contract tests):
+     ```bash
+     cd "Theory/Lecture 37-39"
+     python3 test_api.py
+     ```
+2. **Run with Docker (when Docker daemon is running):**
+   ```bash
+   cd "Theory/Lecture 37-39"
+   docker build -t student-api-fastapi:1.0 ./fastapi-app
+   docker build -t student-api-express:1.0 ./express-app
+   docker run -d --name student-fastapi -p 8000:8000 student-api-fastapi:1.0
+   docker run -d --name student-express -p 3000:3000 student-api-express:1.0
+   python3 test_api.py
+   ```
+

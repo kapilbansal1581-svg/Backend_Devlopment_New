@@ -85,3 +85,29 @@ docker rm todo-app
 ```
 
 The `docker-data/` database is runtime data and is excluded from Git and the Docker build context. The checked-in `.gitkeep` preserves the empty directory in the repository.
+
+## How to Make It (Step by Step)
+1. Create the Django project (`django-admin startproject todo_project .`) and app (`python manage.py startapp todo`).
+2. Define the `Task` model in `todo/models.py`, configure CRUD views (`task_list`, `add_task`, `toggle_task`, `delete_task`) in `todo/views.py`, wire routes in `todo/urls.py`, and add templates/CSS under `todo/templates/` and `todo/static/`.
+3. Configure `todo_project/settings.py` to read `TODO_DB_PATH` so SQLite writes to `/app/data/db.sqlite3` inside Docker while defaulting to local `db.sqlite3`.
+4. Add `requirements.txt`, `.dockerignore`, and a `Dockerfile` based on `python:3.12` that installs dependencies, runs `manage.py migrate`, and launches Gunicorn/Django on `0.0.0.0:8000`.
+5. Create `docker-data/.gitkeep` to hold the host-mounted SQLite database directory.
+
+## How to Do / Run It (Step by Step)
+1. **Option A — Run locally:**
+   ```bash
+   cd Lab/Lab-Experiment-15
+   python3 -m venv .venv && source .venv/bin/activate
+   python -m pip install -r requirements.txt
+   python manage.py migrate
+   python manage.py runserver 127.0.0.1:8000
+   ```
+2. **Option B — Run in Docker with persistent storage:**
+   ```bash
+   cd Lab/Lab-Experiment-15
+   docker build -t todo-app:v1 .
+   docker run -d --name todo-app -p 8080:8000 -v "$(pwd)/docker-data:/app/data" todo-app:v1
+   ```
+3. Open `http://127.0.0.1:8080/` (Docker) or `http://127.0.0.1:8000/` (local), add tasks, toggle completion, and delete tasks.
+4. Stop/remove the container and recreate it with the same `-v "$(pwd)/docker-data:/app/data"` mount to verify tasks persist across container replacements.
+

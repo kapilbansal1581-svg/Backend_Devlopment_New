@@ -19,3 +19,22 @@ GET `/` shows forms; POST `/signup` creates a user; POST `/login` looks up a use
 
 ## Observations and result
 The schema marks username/email required and unique and sets `createdAt` by default. Passwords are stored/compared as plain text and there is no session auth, so this is not production-ready authentication.
+
+## How to Make It (Step by Step)
+1. Create `Lab/Lab-Experiment-13A/`, initialize `package.json`, and install `express` and `mongoose`.
+2. In `server.js`, enable `express.json()` and `express.urlencoded({ extended: true })` middleware.
+3. Connect Mongoose to MongoDB (`mongodb://localhost:27017/userdb`).
+4. Define `userSchema` (`username`, `email`, `password`, `createdAt`) with `required` and `unique` constraints, and compile `const User = mongoose.model('User', userSchema)`.
+5. Implement routes: `GET /` (HTML signup/login forms), `POST /signup` (create and save `User`), `POST /login` (find user and verify password), and `GET /users` (list stored documents).
+
+## How to Do / Run It (Step by Step)
+1. Ensure MongoDB is running locally on `mongodb://localhost:27017`.
+2. Install dependencies and start the Express server:
+   ```bash
+   cd Lab/Lab-Experiment-13A
+   npm install
+   node server.js
+   ```
+3. Open `http://localhost:3000/` in a browser.
+4. Register a new user via the signup form, log in with the same credentials, and visit `http://localhost:3000/users` to view persisted MongoDB documents.
+

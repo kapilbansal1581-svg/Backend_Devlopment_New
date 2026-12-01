@@ -20,3 +20,25 @@ Main app: GET `/`, POST `/login`, GET `/logout`. Cookie demo: GET `/set-cookie`,
 
 ## Testing and observations
 Screenshots for these flows are present, but no automated tests or fresh execution were performed for this documentation update. The main app uses a hard-coded session secret and default in-memory store; it is a teaching demo, not production authentication.
+
+## How to Make It (Step by Step)
+1. Initialize `Lab/Lab-Experiment-12B/` with `npm init -y` and install dependencies:
+   ```bash
+   npm install express cookie-parser express-session
+   ```
+2. Create `cookie-example.js` using `cookie-parser` to implement `/set-cookie`, `/get-cookie`, and `/delete-cookie` (`res.cookie`, `req.cookies`, `res.clearCookie`).
+3. Create `session-example.js` using `express-session` to track `req.session.views` on `/` and call `req.session.destroy()` on `/destroy`.
+4. Create `server.js` combining `cookie-parser`, `express-session`, and `express.urlencoded({ extended: true })` to render a login form on `GET /`, store `req.session.username` on `POST /login`, and clear the session on `GET /logout`.
+
+## How to Do / Run It (Step by Step)
+1. Install dependencies in `Lab/Lab-Experiment-12B/`:
+   ```bash
+   cd Lab/Lab-Experiment-12B
+   npm install
+   ```
+2. Start one demo at a time (all listen on port `3000`):
+   - Main login/session app: `npm start` → open `http://localhost:3000/`, log in, refresh, then click **Logout**.
+   - Cookie demo: `node cookie-example.js` → visit `/set-cookie`, `/get-cookie`, and `/delete-cookie`.
+   - Session counter demo: `node session-example.js` → refresh `/` multiple times, then visit `/destroy`.
+3. Inspect browser DevTools → **Application** → **Cookies** to observe cookie and `connect.sid` session updates.
+

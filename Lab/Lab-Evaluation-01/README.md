@@ -292,3 +292,25 @@ The application supports the following database operations:
         ├── footer.ejs    # Shared footer component
         └── header.ejs    # Shared header & navigation component
 ```
+
+---
+
+## How to Make It (Step by Step)
+1. Create `Lab/Lab-Evaluation-01/` and initialize `package.json` with `express`, `ejs`, `pg`, and `dotenv`.
+2. Create `.env.example` (and local `.env`) with `PGHOST`, `PGPORT`, `PGUSER`, `PGPASSWORD`, `PGDATABASE`, and `PORT`.
+3. In `db.js`, configure a PostgreSQL `Pool` and write `initDB()` to run `CREATE TABLE IF NOT EXISTS tasks (...)`.
+4. In `server.js`, set EJS as the view engine, configure static files (`public/`) and URL-encoded/JSON body parsers, and implement CRUD routes (`/`, `/tasks`, `/tasks/new`, `POST /tasks`, `/tasks/:id/edit`, `POST /tasks/:id/delete`) plus Eisenhower quadrant grouping (`q1_do`, `q2_schedule`, `q3_delegate`, `q4_eliminate`).
+5. Build `views/` (`index.ejs`, `new.ejs`, `edit.ejs`, `error.ejs`, and `partials/`) and style the 4-quadrant CSS Grid in `public/css/style.css`.
+
+## How to Do / Run It (Step by Step)
+1. Start PostgreSQL locally and copy `.env.example` to `.env` with your PostgreSQL credentials.
+2. Install dependencies and start the server:
+   ```bash
+   cd Lab/Lab-Evaluation-01
+   npm install
+   npm start
+   ```
+3. Open `http://localhost:3000/` in your browser.
+4. Click **Add Task**, fill in title, description, urgency/importance checkboxes, due date, and category, and submit to see it placed in its Eisenhower quadrant.
+5. Test category filtering, keyword search, editing, and deleting tasks.
+

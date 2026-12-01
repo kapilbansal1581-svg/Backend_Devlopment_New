@@ -131,3 +131,30 @@ The verified Mongoose validation script passed. The production dependency audit 
 ## Data Modeling Notes
 
 data_modeling.md documents conceptual, logical, and physical modeling and maps e-commerce requirements to Customer, Order, Product, Category, and OrderItem concepts.
+
+## How to Make It (Step by Step)
+
+1. In `Theory/Lecture 15/`, configure `database.py` (SQLAlchemy engine, `SessionLocal`, `Base`) and `models.py` (`Department`, `Student`, `Course`, `Enrollment` with foreign keys, unique rules, and check constraints).
+2. Create `schemas.py` with Pydantic request/response models and field validators (email, age bounds, branch values, credits, grades).
+3. Implement database operations in `crud.py`, FastAPI endpoints in `main.py`, and repeatable scripted flows in `demo_crud.py`.
+4. Add unit/API tests in `tests/test_api.py` and `pytest.ini`, plus Mongoose schema validation examples in `mongoose/models/` and `mongoose/validate_schemas.js`.
+
+## How to Do / Run It (Step by Step)
+
+1. Set up Python dependencies and run the FastAPI app:
+   ```bash
+   cd "Theory/Lecture 15"
+   python3 -m venv .venv && source .venv/bin/activate
+   pip install -r requirements.txt
+   python demo_crud.py
+   pytest -q
+   uvicorn main:app --reload
+   ```
+2. Open `http://127.0.0.1:8000/docs` to test endpoints via Swagger UI.
+3. To run the Mongoose schema validation demo:
+   ```bash
+   cd mongoose
+   npm ci
+   npm test
+   ```
+

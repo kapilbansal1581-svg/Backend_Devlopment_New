@@ -16,3 +16,17 @@ Open `index.html` in a browser. Use the navigation links to move between section
 
 ## Expected result and observations
 A static showcase page renders in the browser. Form controls demonstrate browser-side markup/validation only; the page does not submit to a backend.
+
+## How to Make It (Step by Step)
+1. Create the experiment folder `Lab/Lab-Experiment-1/` and create `index.html`.
+2. Add the HTML5 document boilerplate (`<!DOCTYPE html>`, `<html>`, `<head>` with `<meta charset="UTF-8">` and viewport meta tags, and `<title>`).
+3. Build a semantic layout using `<header>`, `<nav>` with in-page anchor links (`#about`, `#lists`, `#table`, `#media`, `#form`), `<main>`, `<section>`, `<article>`, and `<footer>`.
+4. Add text formatting examples (`<strong>`, `<em>`, `<mark>`, `<code>`), unordered/ordered/description lists (`<ul>`, `<ol>`, `<dl>`), and a structured `<table>` with `<thead>` and `<tbody>`.
+5. Add `<figure>`/`<figcaption>` media elements and a `<form>` using typed inputs (`text`, `email`, `number`, `date`, `select`) with HTML5 validation attributes (`required`, `min`, `max`).
+
+## How to Do / Run It (Step by Step)
+1. Navigate to `Lab/Lab-Experiment-1/`.
+2. Open `index.html` directly in any web browser (or via VS Code **Live Server**).
+3. Click the navigation bar links (`About`, `Lists`, `Table`, `Media`, `Form`) to jump across sections.
+4. Test the HTML5 form inputs by submitting empty/invalid values to observe built-in browser validation, then submit valid sample entries.
+

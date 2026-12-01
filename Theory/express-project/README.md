@@ -47,3 +47,19 @@ Example:
 ```bash
 curl http://localhost:3000/api/students
 ```
+
+## How to Make It (Step by Step)
+
+1. Create `Theory/express-project/` and run `npm init -y`.
+2. Install dependencies: `npm install express` and `npm install --save-dev nodemon`.
+3. Add `"start": "node app.js"` and `"dev": "nodemon app.js"` scripts to `package.json`.
+4. In `app.js`, configure `GET /` and `GET /api/students`, and bind `app.listen(3000, "0.0.0.0", ...)` so the server is reachable inside Docker as well as locally.
+5. Add `.gitignore` to exclude `node_modules/`.
+
+## How to Do / Run It (Step by Step)
+
+1. Open a terminal in `Theory/express-project/`.
+2. Install dependencies with `npm install`.
+3. Start the server with `npm start` (or `npm run dev` for auto-reload).
+4. Open `http://localhost:3000/` and `http://localhost:3000/api/students` in a browser, or query with `curl http://localhost:3000/api/students`.
+

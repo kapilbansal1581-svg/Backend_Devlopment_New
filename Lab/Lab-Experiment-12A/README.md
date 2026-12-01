@@ -22,3 +22,30 @@ Task 1: GET `/name`, `/roll`, `/branch`. Task 2: GET `/add?a=10&b=5` and corresp
 
 ## Testing and result
 Screenshots exist for selected outputs. No server or automated tests were run for this documentation update. Student/form data is not persisted.
+
+## How to Make It (Step by Step)
+1. Create `Lab/Lab-Experiment-12A/` with five task folders (`Task-1-Basic-Server` through `Task-5-Form-Handling`).
+2. In **Task 1**, create `server.js` using Express to return text on `GET /name`, HTML on `GET /roll`, and JSON on `GET /branch`.
+3. In **Task 2**, create `server.js` reading query parameters `a` and `b` across `/add`, `/subtract`, `/multiply`, `/divide`, `/modulus`, and `/power` and returning JSON results.
+4. In **Task 3**, enable `express.json()`, maintain an in-memory `students` array, and implement `GET /students`, `GET /students/:id` (with `404` handling), and `POST /students/add` (`201`).
+5. In **Task 4** and **Task 5**, configure `app.set('view engine', 'ejs')`, create `views/` templates (`timetable.ejs`, `form.ejs`, `result.ejs`), and enable `express.urlencoded({ extended: true })` for form submission.
+
+## How to Do / Run It (Step by Step)
+1. Open a terminal inside any task folder (all five bind to port `3000`, so run one at a time):
+   ```bash
+   cd Lab/Lab-Experiment-12A/Task-1-Basic-Server
+   npm install express
+   node server.js
+   ```
+2. For Tasks 4 and 5, install both `express` and `ejs` before starting:
+   ```bash
+   npm install express ejs
+   node server.js
+   ```
+3. Test endpoints in the browser or with `curl`:
+   - Task 1: `http://localhost:3000/name`, `/roll`, `/branch`
+   - Task 2: `http://localhost:3000/add?a=10&b=5`
+   - Task 3: `GET /students`, `GET /students/1`, `POST /students/add`
+   - Task 4: `http://localhost:3000/timetable`
+   - Task 5: `http://localhost:3000/register`
+

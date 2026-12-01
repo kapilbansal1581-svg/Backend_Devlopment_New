@@ -18,3 +18,22 @@ Open `index.html` in a browser and inspect developer tools. To see `script2.js` 
 
 ## Expected result
 The page logs fruits, a student object, and a greeting. Standalone scripts log their own demonstrations if separately executed. State is in memory only.
+
+## How to Make It (Step by Step)
+1. Create `Lab/Lab-Experiment-05/` and add `index.html` linking `<script src="script.js"></script>`.
+2. In `script.js`, declare arrays (e.g., fruits), iterate/modify items, define a student object with properties, and write a greeting function.
+3. In `script2.js`, practice string methods, array transformations, and object property access/updates.
+4. In `library.js`, initialize an in-memory `library` array and implement `addBook(title, author)` using `Array.prototype.push` and `findBook(title)` using `Array.prototype.find`.
+5. Call `addBook` and `findBook` with sample books and log results with `console.log`.
+
+## How to Do / Run It (Step by Step)
+1. Open `Lab/Lab-Experiment-05/index.html` in a web browser.
+2. Open Browser Developer Tools (`F12` or `Cmd+Option+I` on macOS) and switch to the **Console** tab to inspect the output of `script.js`.
+3. To run the standalone scripts directly from the terminal, execute:
+   ```bash
+   cd Lab/Lab-Experiment-05
+   node script2.js
+   node library.js
+   ```
+4. Inspect the printed library array, found book object, and `undefined` result for a missing book.
+
