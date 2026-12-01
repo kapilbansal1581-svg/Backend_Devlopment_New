@@ -158,3 +158,24 @@ data_modeling.md documents conceptual, logical, and physical modeling and maps e
    npm test
    ```
 
+## Code Snippet
+
+Excerpt from `models.py` defining the `Student` SQLAlchemy model and database constraints:
+
+~~~python
+class Student(Base):
+    __tablename__ = "students"
+    __table_args__ = (
+        CheckConstraint("branch IN ('CSE', 'ECE', 'IT', 'ME', 'CE')", name="check_student_branch"),
+        CheckConstraint("age >= 16 AND age <= 100", name="check_student_age"),
+    )
+
+    id = Column(Integer, primary_key=True)
+    name = Column(String(100), nullable=False)
+    email = Column(String(254), nullable=False, unique=True, index=True)
+    age = Column(Integer, nullable=False)
+    branch = Column(String(3), nullable=False)
+    department_id = Column(Integer, ForeignKey("departments.id", ondelete="CASCADE"), nullable=False)
+~~~
+
+

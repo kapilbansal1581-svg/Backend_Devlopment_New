@@ -42,3 +42,23 @@ Screenshots for these flows are present, but no automated tests or fresh executi
    - Session counter demo: `node session-example.js` → refresh `/` multiple times, then visit `/destroy`.
 3. Inspect browser DevTools → **Application** → **Cookies** to observe cookie and `connect.sid` session updates.
 
+## Code Snippet
+Excerpt from `server.js` showing session login and `httpOnly` cookie setup:
+
+```javascript
+app.post('/login', (req, res) => {
+    const { username } = req.body;
+    req.session.username = username;
+    res.cookie('theme', 'dark', { maxAge: 900000, httpOnly: true });
+    res.redirect('/');
+});
+
+app.get('/logout', (req, res) => {
+    req.session.destroy(() => {
+        res.clearCookie('connect.sid');
+        res.redirect('/');
+    });
+});
+```
+
+

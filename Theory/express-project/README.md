@@ -63,3 +63,29 @@ curl http://localhost:3000/api/students
 3. Start the server with `npm start` (or `npm run dev` for auto-reload).
 4. Open `http://localhost:3000/` and `http://localhost:3000/api/students` in a browser, or query with `curl http://localhost:3000/api/students`.
 
+## Code Snippet
+
+Contents of `app.js`:
+
+```javascript
+const express = require("express");
+const app = express();
+const PORT = 3000;
+
+app.get("/", (req, res) => {
+    res.send("Hello! Express is running inside Docker.");
+});
+
+app.get("/api/students", (req, res) => {
+    res.json([
+        { id: 1, name: "Rahul", course: "BCA" },
+        { id: 2, name: "Amit", course: "MCA" }
+    ]);
+});
+
+app.listen(PORT, "0.0.0.0", () => {
+    console.log(`Server running on port ${PORT}`);
+});
+```
+
+

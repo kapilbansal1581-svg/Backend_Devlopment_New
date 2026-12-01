@@ -30,3 +30,23 @@ A static showcase page renders in the browser. Form controls demonstrate browser
 3. Click the navigation bar links (`About`, `Lists`, `Table`, `Media`, `Form`) to jump across sections.
 4. Test the HTML5 form inputs by submitting empty/invalid values to observe built-in browser validation, then submit valid sample entries.
 
+## Code Snippet
+Excerpt from `index.html` showing semantic navigation and validated HTML5 form controls:
+
+```html
+<nav>
+    <a href="#about">About</a> |
+    <a href="#lists">Lists</a> |
+    <a href="#table">Table</a> |
+    <a href="#media">Media</a> |
+    <a href="#form">Form</a>
+</nav>
+
+<label for="name">Name:</label><br>
+<input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+<label for="age">Age:</label><br>
+<input type="number" id="age" name="age" min="1" max="100">
+```
+
+

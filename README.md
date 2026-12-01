@@ -79,3 +79,15 @@ The site provides direct navigation to all Lab experiments, Theory materials, as
    Open `http://127.0.0.1:8000/` in your browser.
 3. To run any individual Lab experiment or Theory project, open its folder and follow the **How to Make It** and **How to Do / Run It** steps in that folder's `README.md`.
 
+### Code Snippet (Portfolio Report Loader)
+`index.html` rewrites repository report links so `report.html` renders any `Lab/` or `Theory/` Markdown file dynamically in the browser:
+
+```javascript
+document.querySelectorAll('.report').forEach(link => {
+  const marker = '/blob/main/';
+  const path = new URL(link.href).pathname.split(marker)[1];
+  if (path) link.href = `report.html?path=${encodeURIComponent(decodeURIComponent(path))}`;
+});
+```
+
+

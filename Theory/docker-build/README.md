@@ -44,3 +44,25 @@ docker compose down
 2. To test the custom image: run `docker build -t theory-nginx .`, then `docker run --rm -p 8082:80 theory-nginx`, and open `http://localhost:8082`.
 3. Stop that container (`Ctrl+C`), then test Compose: run `docker compose up`, verify `http://localhost:8082`, and clean up with `docker compose down`.
 
+## Code Snippets
+
+Contents of `Dockerfile` and `compose.yaml`:
+
+```dockerfile
+FROM ubuntu:latest
+
+RUN apt update && apt install -y nginx
+
+CMD ["nginx", "-g", "daemon off;"]
+```
+
+```yaml
+services:
+  web:
+    image: nginx
+    container_name: compose-nginx
+    ports:
+      - "8082:80"
+```
+
+

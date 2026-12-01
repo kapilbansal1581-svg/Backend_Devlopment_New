@@ -111,3 +111,28 @@ The `docker-data/` database is runtime data and is excluded from Git and the Doc
 3. Open `http://127.0.0.1:8080/` (Docker) or `http://127.0.0.1:8000/` (local), add tasks, toggle completion, and delete tasks.
 4. Stop/remove the container and recreate it with the same `-v "$(pwd)/docker-data:/app/data"` mount to verify tasks persist across container replacements.
 
+## Code Snippet
+Excerpts from `todo/models.py` and `Dockerfile`:
+
+```python
+class Task(models.Model):
+    title = models.CharField(max_length=200)
+    completed = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.title
+```
+
+```dockerfile
+FROM python:3.12-slim
+ENV TODO_DB_PATH=/app/data/db.sqlite3
+WORKDIR /app
+COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+EXPOSE 8000
+CMD ["sh", "-c", "python manage.py migrate --noinput && python manage.py runserver 0.0.0.0:8000"]
+```
+
+

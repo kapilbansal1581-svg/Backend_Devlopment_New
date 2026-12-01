@@ -38,3 +38,30 @@ The schema marks username/email required and unique and sets `createdAt` by defa
 3. Open `http://localhost:3000/` in a browser.
 4. Register a new user via the signup form, log in with the same credentials, and visit `http://localhost:3000/users` to view persisted MongoDB documents.
 
+## Code Snippet
+Excerpt from `server.js` showing the Mongoose `User` schema and `/signup` handler:
+
+```javascript
+const userSchema = new mongoose.Schema({
+  username: { type: String, required: true, unique: true },
+  email: { type: String, required: true, unique: true },
+  password: { type: String, required: true },
+  createdAt: { type: Date, default: Date.now }
+});
+const User = mongoose.model('User', userSchema);
+
+app.post('/signup', async (req, res) => {
+  try {
+    const { username, email, password } = req.body;
+    const newUser = new User({ username, email, password });
+    await newUser.save();
+    res.send(`<h2 class="success">User registered successfully!</h2>`);
+  } catch (error) {
+    if (error.code === 11000) {
+      res.send(`<h2 class="error">Error: Username or email already exists</h2>`);
+    }
+  }
+});
+```
+
+

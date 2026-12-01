@@ -37,3 +37,20 @@ The page logs fruits, a student object, and a greeting. Standalone scripts log t
    ```
 4. Inspect the printed library array, found book object, and `undefined` result for a missing book.
 
+## Code Snippet
+Excerpt from `library.js` demonstrating `push` and `find` on an in-memory book array:
+
+```javascript
+const library = [];
+function addBook(title, author) {
+    const book = { title: title, author: author };
+    library.push(book);
+}
+function findBook(title) {
+    return library.find(book => book.title === title);
+}
+addBook("The Alchemist", "Paulo Coelho");
+console.log("Found Book:", findBook("The Alchemist"));
+```
+
+

@@ -42,3 +42,16 @@ The current directory is mounted at `/app` inside a temporary Ubuntu container. 
 3. Verify `Hello from Mac` is printed from `/app/test.txt` inside the Ubuntu container.
 4. Edit `test.txt` on the host and re-run the command to observe immediate host-to-container file synchronization without rebuilding any image.
 
+## Code Snippet
+
+Host file `test.txt` and its container bind-mount invocation:
+
+```text
+Hello from Mac
+```
+
+```bash
+docker run --rm --mount type=bind,source="$(pwd)",target=/app,readonly ubuntu:latest cat /app/test.txt
+```
+
+

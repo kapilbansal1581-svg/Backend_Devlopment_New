@@ -221,3 +221,28 @@ The FastAPI and Express implementations are complete and their API contracts pas
    python3 test_api.py
    ```
 
+## 16. Code Snippets
+
+Matching `/health` and `/students` routes in `fastapi-app/main.py` and `express-app/server.js`:
+
+~~~python
+@app.get("/health")
+def health():
+    return {"status": "healthy"}
+
+@app.get("/students")
+def list_students():
+    return students
+~~~
+
+~~~javascript
+app.get("/health", (req, res) => {
+  res.json({ status: "healthy" });
+});
+
+app.get("/students", (req, res) => {
+  res.json(students);
+});
+~~~
+
+

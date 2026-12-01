@@ -31,3 +31,31 @@ Tasks render in a list; completed items receive line-through styling. Blank inpu
 4. Click **Delete** next to any task to remove it from the list.
 5. Refresh the page to verify that in-memory state resets on reload.
 
+## Code Snippet
+Excerpt from `app.js` showing the ES6 `Task` class and delegated toggle/delete listener:
+
+```javascript
+class Task {
+    constructor(title) {
+        this.id = Date.now();
+        this.title = title;
+        this.completed = false;
+    }
+}
+
+list.addEventListener("click", (event) => {
+    const li = event.target.closest("li");
+    if (!li) return;
+    const id = Number(li.dataset.id);
+    if (event.target.classList.contains("delete-btn")) {
+        tasks = tasks.filter(task => task.id !== id);
+    } else {
+        tasks = tasks.map(task =>
+            task.id === id ? { ...task, completed: !task.completed } : task
+        );
+    }
+    renderTasks();
+});
+```
+
+

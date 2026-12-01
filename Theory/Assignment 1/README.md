@@ -36,3 +36,27 @@ Open `notes_app.html` in any modern web browser.
 2. Type a note and click **Add** to save it.
 3. Edit, mark complete, or delete notes and verify changes persist after refreshing the browser tab (`localStorage`).
 
+## Code Snippet
+Excerpt from `notes_app.html` showing `localStorage` persistence and note creation:
+
+```javascript
+function getNotes() {
+    const raw = localStorage.getItem("notes");
+    return raw ? JSON.parse(raw) : [];
+}
+
+function saveNotes(notes) {
+    localStorage.setItem("notes", JSON.stringify(notes));
+}
+
+function addNote(text) {
+    text = text.trim();
+    if (!text) return;
+    const notes = getNotes();
+    notes.push({ id: Date.now(), text: text, completed: false, createdAt: new Date().toISOString() });
+    saveNotes(notes);
+    renderNotes();
+}
+```
+
+

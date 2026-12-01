@@ -40,3 +40,28 @@ No app/database execution was performed during this documentation task. The conf
 3. Open `http://localhost:3000/` in your browser.
 4. Add notes with title, content, and optional category, verify they appear after refresh, and delete notes using the Delete button.
 
+## Code Snippet
+Excerpt from `server.js` showing MongoDB note insertion and `ObjectId` deletion:
+
+```javascript
+app.post("/notes", async (req, res) => {
+    const { title, content, category } = req.body;
+    if (!title || !title.trim() || !content || !content.trim()) {
+        return res.status(400).send("Title and content are required.");
+    }
+    await notesCollection.insertOne({
+        title: title.trim(),
+        content: content.trim(),
+        category: category ? category.trim() : "",
+        createdAt: new Date()
+    });
+    res.redirect("/");
+});
+
+app.post("/notes/:id/delete", async (req, res) => {
+    await notesCollection.deleteOne({ _id: new ObjectId(req.params.id) });
+    res.redirect("/");
+});
+```
+
+

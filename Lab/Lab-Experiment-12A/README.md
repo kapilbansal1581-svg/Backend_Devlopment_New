@@ -49,3 +49,25 @@ Screenshots exist for selected outputs. No server or automated tests were run fo
    - Task 4: `http://localhost:3000/timetable`
    - Task 5: `http://localhost:3000/register`
 
+## Code Snippet
+Excerpt from `Task-3-Student-Management/server.js` showing JSON student lookup and creation routes:
+
+```javascript
+app.get("/students/:id", (req, res) => {
+    const id = Number(req.params.id);
+    const student = students.find((s) => s.id === id);
+    if (!student) {
+        return res.status(404).json({ message: "Student not found" });
+    }
+    res.json(student);
+});
+
+app.post("/students/add", (req, res) => {
+    const { id, name, branch } = req.body;
+    const newStudent = { id, name, branch };
+    students.push(newStudent);
+    res.status(201).json({ message: "Student added successfully", student: newStudent });
+});
+```
+
+
