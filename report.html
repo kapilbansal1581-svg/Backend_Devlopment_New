@@ -51,7 +51,7 @@
       }
       return output;
     }
-    if (!/^(Theory|Lab)\/.+\.(md|markdown)$/i.test(file) || file.includes('..')) { report.innerHTML = '<p class="error">Choose a valid README or report from the portfolio page.</p>'; }
+    if (!/^(Theory|Lab|Evalution)\/.+\.(md|markdown)$/i.test(file) || file.includes('..')) { report.innerHTML = '<p class="error">Choose a valid README or report from the portfolio page.</p>'; }
     else { fetch(file).then(response => { if (!response.ok) throw new Error('not found'); return response.text(); }).then(markdown => { report.innerHTML = render(markdown); const heading = report.querySelector('h1'); document.title = `${heading ? heading.textContent : 'Course Report'} | Backend Development`; }).catch(() => { report.innerHTML = '<p class="error">This report could not be loaded. Return to the portfolio and choose the report again.</p>'; }); }
   </script>
 </body>
