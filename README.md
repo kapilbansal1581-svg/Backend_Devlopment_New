@@ -56,39 +56,3 @@ The GitHub Pages website for this Backend Development coursework is available at
 [https://kapilbansal1581-svg.github.io/Backend_Devlopment_New/](https://kapilbansal1581-svg.github.io/Backend_Devlopment_New/)
 
 The site provides direct navigation to all Lab experiments, Theory materials, assignments, and formatted reports maintained in this repository.
-
----
-
-## How to Make & Use This Repository (Step by Step)
-
-### How to Make the Portfolio Structure
-1. Organize coursework into two top-level folders: `Lab/` for lab experiments/evaluations and `Theory/` for lecture tasks and assignments.
-2. Add a `README.md` (and/or `report.md`) inside each experiment or lecture folder documenting objectives, code structure, and step-by-step setup/run instructions.
-3. Add `.nojekyll` and `.gitignore` at the repository root so GitHub Pages serves all static files without Jekyll interference and excludes `node_modules/`, `.venv/`, and `.env`.
-4. Build `index.html` as the portfolio landing page and `report.html` as a client-side Markdown viewer that renders any `Lab/` or `Theory/` `.md` report via `?path=...`.
-
-### How to Do / Run Locally (Step by Step)
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/kapilbansal1581-svg/Backend_Devlopment_New.git
-   cd Backend_Devlopment_New
-   ```
-2. Preview the portfolio website locally over HTTP (required for `report.html` to `fetch()` Markdown files):
-   ```bash
-   python3 -m http.server 8000
-   ```
-   Open `http://127.0.0.1:8000/` in your browser.
-3. To run any individual Lab experiment or Theory project, open its folder and follow the **How to Make It** and **How to Do / Run It** steps in that folder's `README.md`.
-
-### Code Snippet (Portfolio Report Loader)
-`index.html` rewrites repository report links so `report.html` renders any `Lab/` or `Theory/` Markdown file dynamically in the browser:
-
-```javascript
-document.querySelectorAll('.report').forEach(link => {
-  const marker = '/blob/main/';
-  const path = new URL(link.href).pathname.split(marker)[1];
-  if (path) link.href = `report.html?path=${encodeURIComponent(decodeURIComponent(path))}`;
-});
-```
-
-
